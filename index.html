@@ -176,7 +176,14 @@ section.blk{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70
 .chip .obj-txt{display:grid;gap:3px}
 .kwtag{font-family:var(--f-display);font-weight:700;font-size:13px;letter-spacing:.02em;color:var(--ouro)}
 .chip[aria-pressed="true"] .kwtag{text-shadow:0 0 12px rgba(92,230,224,.45)}
-.sugere{margin:0 0 14px}.sugere p{margin:0 0 8px;opacity:.85}.perfil{border:1px solid rgba(92,230,224,.45);border-radius:var(--r);padding:16px 18px;margin-bottom:16px;background:linear-gradient(135deg,rgba(92,230,224,.12),rgba(3,24,46,.6));display:grid;gap:4px}
+.sugere{margin:0 0 16px;border:2px solid var(--ouro);border-radius:var(--r);padding:20px 18px;background:linear-gradient(135deg,rgba(92,230,224,.22),rgba(3,24,46,.7));display:grid;gap:6px;box-shadow:0 0 0 4px rgba(92,230,224,.12)}
+.sugere[hidden],.perfil[hidden]{display:none}
+.sugere b{font-family:var(--f-display);font-weight:800;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em;color:var(--ouro);line-height:1.1}
+.sugere p{color:#E6EBF5;font-size:15px;max-width:60ch}
+.btn-cta{justify-self:start;margin-top:8px;border:0;border-radius:999px;padding:14px 24px;font:800 16px var(--f-display);background:var(--ouro);color:#03182E;cursor:pointer;animation:cta-pulso 2s ease-in-out infinite}
+.btn-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@keyframes cta-pulso{0%,100%{box-shadow:0 0 0 0 rgba(92,230,224,.55)}50%{box-shadow:0 0 0 12px rgba(92,230,224,0)}}
+@media (prefers-reduced-motion:reduce){.btn-cta{animation:none}}.perfil{border:1px solid rgba(92,230,224,.45);border-radius:var(--r);padding:16px 18px;margin-bottom:16px;background:linear-gradient(135deg,rgba(92,230,224,.12),rgba(3,24,46,.6));display:grid;gap:4px}
 .perfil b{font-family:var(--f-display);font-weight:800;font-size:clamp(22px,4vw,30px);letter-spacing:-.02em;color:var(--ouro);line-height:1.1}
 .perfil p{color:#E6EBF5;font-size:15px;max-width:60ch}
 .perfil.escolha{margin:16px 0 0}
@@ -908,11 +915,12 @@ function renderQrPesquisa() {
   el.innerHTML = QR.pesquisa ? `<div class="qrimg">${QR.pesquisa.startsWith('<') ? QR.pesquisa : `<img src="${QR.pesquisa}" alt="QR code da pesquisa de satisfação">`}</div>` : '';
 }
 function renderLista() {
-  { const pf = perfilDaLista(estado.lista); $('perfil').className = 'perfil' + (pf.vazio ? ' vazio' : '');
-    $('perfil').innerHTML = `<span class="mono">${pf.vazio ? 'Ainda sem escolhas' : 'Seu perfil na tarde'}</span><b>${esc(pf.t)}</b><p>${esc(pf.d)}</p>`; }
+  { const pf = perfilDaLista(estado.lista), el = $('perfil'); el.hidden = !!pf.vazio; el.className = 'perfil';
+    el.innerHTML = pf.vazio ? '' : `<span class="mono">Seu perfil na tarde</span><b>${esc(pf.t)}</b><p>${esc(pf.d)}</p>`; }
   const itens = SOLUCOES.filter(s => estado.lista.includes(s.id));
   { const rot = (estado.area || estado.objetivos.length) ? roteiro().principais.filter(s => !estado.lista.includes(s.id)) : [];
-    $('listaSug').innerHTML = rot.length ? `<p>Seu roteiro em “Eu escolho” indica ${rot.length === 1 ? 'uma solução' : rot.length + ' soluções'} que ainda ${rot.length === 1 ? 'não está' : 'não estão'} na lista.</p><button type="button" class="btn-sm" id="addRoteiro">Adicionar meu roteiro à lista</button>` : ''; }
+    $('listaSug').hidden = !rot.length;
+    $('listaSug').innerHTML = rot.length ? `<span class="mono">Falta um toque</span><b>Descubra o seu perfil</b><p>Seu roteiro em “Eu escolho” tem ${rot.length === 1 ? 'uma solução' : rot.length + ' soluções'} esperando. Adicione à lista e veja que tipo de inovador você é nesta tarde.</p><button type="button" class="btn-cta" id="addRoteiro">Descobrir meu perfil <span aria-hidden="true">→</span></button>` : ''; }
   $('count').textContent = itens.length;
   $('navCount').textContent = itens.length ? `(${itens.length})` : '';
   $('listaItens').innerHTML = itens.length ? itens.map(s => `<div class="lista-item"><div class="pl">${fotosHTML(s, 'mini', false)}<div class="info"><b>${s.num} · ${tit(s)}</b><small>${hhmm(s.ini)} · ${esc(s.palestrante)} · ${esc(s.unidade)}</small></div></div><div class="card-actions">${linkCartilha(s, 'btn-sm link')}<button type="button" class="btn-sm" data-rem="${s.id}" aria-label="Remover ${esc(s.titulo)} da lista">Remover</button></div></div>`).join('')
