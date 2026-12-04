@@ -179,6 +179,8 @@ section.blk{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70
 .perfil{border:1px solid rgba(92,230,224,.45);border-radius:var(--r);padding:16px 18px;margin-bottom:16px;background:linear-gradient(135deg,rgba(92,230,224,.12),rgba(3,24,46,.6));display:grid;gap:4px}
 .perfil b{font-family:var(--f-display);font-weight:800;font-size:clamp(22px,4vw,30px);letter-spacing:-.02em;color:var(--ouro);line-height:1.1}
 .perfil p{color:#E6EBF5;font-size:15px;max-width:60ch}
+.perfil.escolha{margin:16px 0 0}
+.perfil .btn-sm{justify-self:start;margin-top:6px;text-decoration:none}
 .perfil.vazio{border-style:dashed;border-color:var(--line);background:rgba(3,24,46,.5)}
 .perfil.vazio b{color:var(--accent)}
 .sobre{display:grid;gap:14px;max-width:70ch}
@@ -435,9 +437,10 @@ mark.ouro{background:none;color:var(--ouro);font-weight:inherit;text-decoration:
       <div class="blk-head">
         <span class="mono">Passo 2</span>
         <h2 id="t-quero" tabindex="-1">Eu escolho…</h2>
-        <p>Escolha o que mais pesa no seu trabalho hoje. Cada escolha leva a uma das seis peças da tarde, marcada em azul.</p>
+        <p>Escolha uma ou mais opções. Cada uma leva a uma das seis peças da tarde, marcada em azul.</p>
       </div>
       <div class="chips" id="objetivos" role="group" aria-labelledby="t-quero"></div>
+      <div class="perfil escolha" id="perfilEscolha" aria-live="polite"></div>
     </section>
 
     <section class="blk" id="roteiro" aria-labelledby="t-roteiro">
@@ -620,7 +623,7 @@ const OBJETIVOS = [
   { id: 'contratar',    nome: 'acompanhar melhor as contratações' }
 ];
 
-// objetivos: o primeiro é o principal (peso 3), os demais pesam 2. areas: 'todas' vale para qualquer área (peso 1).
+// objetivos: o primeiro é o principal (peso 3), os demais pesam 1 (somam quando a pessoa escolhe mais de um). areas: 'todas' vale para qualquer área (peso 1).
 const SOLUCOES = [
   { id: 's01', num: '01', titulo: 'Guia Prático de Propostas de Uso de IA no Senado Federal',
     chaves: ['Guia','Uso de IA'], resumo: 'Guia',
@@ -777,20 +780,24 @@ function diasAte() {
 const SITE_URL = 'https://aud-data-ai.github.io/inoveaudit/';
 const QR = { painel: `<svg role="img" aria-label="QR code do site do evento" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 350" class="segno"><g transform="scale(10)"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#020f20" d="M3 3.5h7m2 0h2m4 0h1m3 0h1m2 0h7m-29 1h1m5 0h1m1 0h1m2 0h10m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m4 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m4 0h2m2 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h2m1 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h1m1 0h6m1 0h2m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h2m2 0h1m1 0h3m2 0h1m-21 1h1m1 0h1m1 0h1m1 0h1m5 0h2m2 0h2m2 0h1m3 0h1m2 0h1m-27 1h1m1 0h2m3 0h1m2 0h2m3 0h3m1 0h3m2 0h1m2 0h1m-29 1h4m2 0h1m2 0h3m2 0h1m1 0h1m3 0h5m1 0h3m-27 1h2m1 0h1m3 0h1m1 0h1m1 0h2m1 0h3m1 0h2m2 0h1m2 0h1m-28 1h1m2 0h1m1 0h2m1 0h1m4 0h1m3 0h1m1 0h4m2 0h1m1 0h2m-27 1h2m1 0h1m1 0h1m2 0h1m2 0h2m1 0h2m3 0h3m1 0h1m2 0h1m-29 1h3m1 0h3m4 0h2m4 0h2m3 0h1m1 0h2m1 0h2m-29 1h1m1 0h2m3 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m5 0h1m1 0h1m-26 1h1m1 0h3m1 0h4m1 0h10m2 0h1m1 0h2m-28 1h3m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m3 0h1m1 0h1m2 0h2m1 0h1m-29 1h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2m2 0h2m3 0h4m2 0h2m-28 1h3m7 0h4m1 0h2m1 0h1m1 0h1m3 0h1m1 0h1m-28 1h1m2 0h1m2 0h1m4 0h1m2 0h4m2 0h5m-17 1h2m3 0h1m2 0h1m2 0h2m3 0h1m1 0h3m-29 1h7m2 0h2m3 0h1m3 0h3m1 0h1m1 0h2m1 0h2m-29 1h1m5 0h1m2 0h1m3 0h1m1 0h1m1 0h2m1 0h1m3 0h2m-26 1h1m1 0h3m1 0h1m1 0h4m2 0h4m2 0h5m-25 1h1m1 0h3m1 0h1m2 0h1m2 0h1m3 0h1m7 0h1m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m4 0h1m1 0h1m3 0h3m2 0h1m-29 1h1m5 0h1m2 0h6m1 0h6m5 0h1m-28 1h7m1 0h1m2 0h1m3 0h4m1 0h3m1 0h1m2 0h2"/></g></svg>`, pesquisa: '' };
 const KEY = 'inoveaudit.v1';
-let estado = { area: null, objetivo: null, lista: [] };
+let estado = { area: null, objetivos: [], lista: [] };
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s === 'object') estado = Object.assign(estado, s); } catch (e) {}
+// Versão anterior guardava um único objetivo; agora a pessoa escolhe um ou mais.
+if (!Array.isArray(estado.objetivos)) estado.objetivos = [];
+if (estado.objetivo) { if (!estado.objetivos.includes(estado.objetivo)) estado.objetivos.push(estado.objetivo); }
+delete estado.objetivo;
 function salvar() { try { localStorage.setItem(KEY, JSON.stringify(estado)); } catch (e) {} }
 
 function pontuar(s) {
   let p = 0;
-  if (estado.objetivo) { const i = s.objetivos.indexOf(estado.objetivo); if (i === 0) p += 3; else if (i > 0) p += 2; }
+  estado.objetivos.forEach(o => { const i = s.objetivos.indexOf(o); if (i === 0) p += 3; else if (i > 0) p += 1; });
   if (estado.area && (s.areas.includes('todas') || s.areas.includes(estado.area))) p += 1;
   return p;
 }
 function roteiro() {
-  if (!estado.area && !estado.objetivo) return { modo: 'todas', principais: SOLUCOES.slice(), outras: [], topo: null };
+  if (!estado.area && !estado.objetivos.length) return { modo: 'todas', principais: SOLUCOES.slice(), outras: [], topo: null };
   const rank = SOLUCOES.map(s => ({ s, p: pontuar(s) })).sort((a, b) => b.p - a.p || a.s.ini - b.s.ini);
-  const principais = rank.slice(0, 3).filter(x => x.p > 0).map(x => x.s);
+  const principais = rank.slice(0, Math.max(3, estado.objetivos.length)).filter(x => x.p > 0).map(x => x.s);
   const topo = rank[0].p > 0 ? rank[0].s.id : null;
   const outras = SOLUCOES.filter(s => !principais.includes(s));
   principais.sort((a, b) => a.ini - b.ini);
@@ -798,7 +805,8 @@ function roteiro() {
 }
 function motivo(s) {
   const m = [];
-  if (estado.objetivo && s.objetivos.includes(estado.objetivo)) m.push('combina com o que você escolheu: ' + OBJETIVOS.find(o => o.id === estado.objetivo).nome);
+  const ok = estado.objetivos.filter(o => s.objetivos.includes(o));
+  if (ok.length) m.push('combina com o que você escolheu: ' + ok.map(o => OBJETIVOS.find(x => x.id === o).nome).join(' e '));
   if (estado.area && (s.areas.includes('todas') || s.areas.includes(estado.area))) m.push(s.areas.includes('todas') ? 'serve para qualquer área' : 'próxima da sua área');
   return m.length ? 'Por que: ' + m.join('; ') + '.' : '';
 }
@@ -813,9 +821,15 @@ function renderFacts() {
 }
 // Palavra-chave (em azul) da solução que tem o objetivo como principal.
 const kwDoObjetivo = id => { const s = SOLUCOES.find(x => x.objetivos[0] === id); return s ? s.resumo : ''; };
+const solDoObjetivo = id => { const s = SOLUCOES.find(x => x.objetivos[0] === id); return s ? s.id : null; };
+function renderPerfilEscolha() {
+  const ids = estado.objetivos.map(solDoObjetivo).filter(Boolean), pf = perfilDaLista(ids), el = $('perfilEscolha');
+  el.className = 'perfil escolha' + (pf.vazio ? ' vazio' : '');
+  el.innerHTML = `<span class="mono">${pf.vazio ? 'Ainda sem escolhas' : 'Seu perfil na tarde'}</span><b>${esc(pf.t)}</b><p>${esc(pf.d)}</p>${pf.vazio ? '' : '<a class="btn-sm" href="#roteiro">Ver meu roteiro</a>'}`;
+}
 function renderChips() {
   $('areas').innerHTML = AREAS.map(a => `<button type="button" class="chip" data-area="${a.id}" aria-pressed="${estado.area === a.id}"><span class="tick" aria-hidden="true"></span>${esc(a.nome)}</button>`).join('');
-  $('objetivos').innerHTML = OBJETIVOS.map((o, i) => `<button type="button" class="chip" data-obj="${o.id}" aria-pressed="${estado.objetivo === o.id}"><span class="num" aria-hidden="true">0${i + 1}</span><span class="obj-txt"><span class="kwtag">${esc(kwDoObjetivo(o.id))}</span>…${esc(o.nome)}</span></button>`).join('');
+  $('objetivos').innerHTML = OBJETIVOS.map((o, i) => `<button type="button" class="chip" data-obj="${o.id}" aria-pressed="${estado.objetivos.includes(o.id)}"><span class="num" aria-hidden="true">0${i + 1}</span><span class="obj-txt"><span class="kwtag">${esc(kwDoObjetivo(o.id))}</span>…${esc(o.nome)}</span></button>`).join('');
 }
 function cardHTML(s, top) {
   const na = estado.lista.includes(s.id);
@@ -836,10 +850,10 @@ function cardHTML(s, top) {
 }
 function renderRoteiro() {
   const r = roteiro();
-  const area = AREAS.find(a => a.id === estado.area), obj = OBJETIVOS.find(o => o.id === estado.objetivo);
+  const area = AREAS.find(a => a.id === estado.area), objs = estado.objetivos.map(id => kwDoObjetivo(id)).filter(Boolean);
   $('pick').innerHTML = r.modo === 'todas'
-    ? 'Mostrando as 6 soluções. Escolha área e objetivo para personalizar.'
-    : `${area ? 'Área: <b>' + esc(area.nome) + '</b>' : 'Sem área escolhida'} · ${obj ? 'Escolho: <b>' + esc(obj.nome) + '</b>' : 'sem objetivo escolhido'}`;
+    ? 'Mostrando as 6 soluções. Escolha sua área e o que você quer ver para personalizar.'
+    : `${area ? 'Área: <b>' + esc(area.nome) + '</b>' : 'Sem área escolhida'} · ${objs.length ? 'Escolho: <b>' + objs.map(esc).join(', ') + '</b>' : 'nada escolhido ainda'}`;
   $('cards').innerHTML = r.principais.map(s => cardHTML(s, s.id === r.topo)).join('');
   $('outrasBox').innerHTML = r.outras.length ? `<details class="outras"><summary>Também na tarde (${r.outras.length})</summary><ul>${r.outras.map(s => {
     const na = estado.lista.includes(s.id);
@@ -876,19 +890,17 @@ function renderAgenda() {
 // Perfil de quem monta a lista: uma resposta curta sobre o que esperar da tarde.
 function perfilDaLista(ids) {
   const tem = n => ids.includes('s0' + n), q = ids.length;
-  if (!q) return { t: 'Motivação!', d: 'Toda constelação começa com uma estrela. Marque ao menos uma solução e descubra que tipo de inovador você é nesta tarde.', vazio: true };
+  if (!q) return { t: 'Motivação!', d: 'Toda constelação começa com uma estrela. Escolha ao menos uma peça e descubra que tipo de inovador você é nesta tarde.', vazio: true };
   if (q === SOLUCOES.length) return { t: 'Sou inovador', d: 'Você quer a constelação inteira, do guia à plataforma. A tarde é sua: chegue cedo e fique até o fim.' };
   if (q === 1 && tem(1)) return { t: 'Estou iniciando', d: 'Começar pelo guia é o caminho mais seguro: entender como propor e usar IA no Senado antes de partir para as ferramentas.' };
   if (tem(1) && tem(6)) return { t: 'Quero transformar', d: 'Do guia à plataforma: você quer entender as regras e ver onde tudo se junta. É a jornada de quem quer mudar a forma de trabalhar.' };
   if (tem(3) && tem(4)) return { t: 'Sou agêntico', d: 'Agentes são a sua praia: um que revisa atos e outro que guarda o conhecimento da equipe. Leve perguntas sobre como ensinar e supervisionar um agente.' };
   if (q >= 4) return { t: 'Sou explorador', d: 'Você quer conhecer quase tudo. As soluções se encadeiam, e cada uma ajuda a entender a próxima.' };
   if ([tem(2), tem(5), tem(6)].filter(Boolean).length >= 2) return { t: 'Sou automatizador', d: 'Você quer tirar o trabalho repetitivo da frente: trilhas e automações que conferem dados sozinhas, com o auditor no comando.' };
+  // Âncoras: a palestra escolhida que mais define o perfil.
   if (tem(6)) return { t: 'Sou integrador', d: 'Você quer ver onde as peças se encaixam: a Plataforma ÓRION reúne automações, testes e agentes em um único ecossistema.' };
-  if (tem(4)) return { t: 'Guardião do conhecimento', d: 'O que a equipe sabe não pode se perder. Você vai ver como um agente guarda e espalha esse conhecimento.' };
-  if (tem(3)) return { t: 'Revisor com IA', d: 'Você quer analisar atos com mais segurança e menos retrabalho, com a IA apoiando e o auditor decidindo.' };
-  if (tem(5)) return { t: 'Olho nas contratações', d: 'Contratações são o seu foco. Você vai ver trilhas que acompanham o processo do planejamento ao contrato.' };
-  if (tem(2)) return { t: 'Olho na transparência', d: 'Selo ouro se mantém todo dia. Você vai ver como uma automação confere o Portal da Transparência.' };
-  return { t: 'Sou curioso', d: 'Você escolheu peças variadas. Siga a ordem da tarde e veja como elas se conectam.' };
+  if (tem(3) || tem(4)) return { t: 'Curioso por agentes', d: 'Você quer ver um agente de perto: como ele analisa, aprende e guarda o que a equipe sabe, com o auditor sempre no comando.' };
+  return { t: 'Olho no controle', d: 'Transparência e contratações são o seu foco: automações e trilhas que conferem dados públicos e acompanham o processo de compra.' };
 }
 function renderQrPesquisa() {
   const el = $('qrPesquisaSite'); if (!el) return;
@@ -915,7 +927,7 @@ function renderStatus() {
   else t.textContent = 'Evento realizado em 09/12/2026. Obrigado!';
 }
 function renderTextos() { $('progQuando').textContent = '09/12/2026 · ' + horario(); $('duvidasTxt').textContent = EVENTO.duvidas; renderQrPesquisa(); }
-function renderPortal() { renderChips(); renderRoteiro(); renderAgenda(); renderLista(); renderStatus(); }
+function renderPortal() { renderChips(); renderPerfilEscolha(); renderRoteiro(); renderAgenda(); renderLista(); renderStatus(); }
 
 const reduzido = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function irPara(id) { const el = $(id); el.scrollIntoView({ behavior: reduzido() ? 'auto' : 'smooth', block: 'start' }); el.focus({ preventScroll: true }); }
@@ -923,11 +935,11 @@ function irPara(id) { const el = $(id); el.scrollIntoView({ behavior: reduzido()
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-area]'), o = e.target.closest('[data-obj]'), add = e.target.closest('[data-add]'), rem = e.target.closest('[data-rem]');
   if (a) { estado.area = estado.area === a.dataset.area ? null : a.dataset.area; salvar(); renderPortal(); const btn = document.querySelector(`[data-area="${a.dataset.area}"]`); if (btn) btn.focus(); }
-  if (o) { estado.objetivo = estado.objetivo === o.dataset.obj ? null : o.dataset.obj; salvar(); renderPortal(); if (estado.objetivo) irPara('t-roteiro'); else { const btn = document.querySelector(`[data-obj="${o.dataset.obj}"]`); if (btn) btn.focus(); } }
+  if (o) { const id = o.dataset.obj; estado.objetivos = estado.objetivos.includes(id) ? estado.objetivos.filter(x => x !== id) : estado.objetivos.concat(id); salvar(); renderPortal(); const btn = document.querySelector(`[data-obj="${id}"]`); if (btn) btn.focus(); }
   if (add) { const id = add.dataset.add; estado.lista = estado.lista.includes(id) ? estado.lista.filter(x => x !== id) : estado.lista.concat(id); salvar(); renderPortal(); const btn = document.querySelector(`[data-add="${id}"]`); if (btn) btn.focus(); }
   if (rem) { estado.lista = estado.lista.filter(x => x !== rem.dataset.rem); salvar(); renderPortal(); $('t-lista').setAttribute('tabindex', '-1'); $('t-lista').focus(); }
 });
-$('limpar').addEventListener('click', () => { estado = { area: null, objetivo: null, lista: [] }; salvar(); renderPortal(); avisar('Escolhas apagadas.'); });
+$('limpar').addEventListener('click', () => { estado = { area: null, objetivos: [], lista: [] }; salvar(); renderPortal(); avisar('Escolhas apagadas.'); });
 $('copiar').addEventListener('click', async () => {
   const itens = SOLUCOES.filter(s => estado.lista.includes(s.id));
   if (!itens.length) { avisar('Marque ao menos uma solução antes de copiar.'); return; }
