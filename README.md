@@ -1,6 +1,6 @@
 # InovE AUDIT
 
-Site e painel do evento interno da Auditoria do Senado Federal, em 09/12/2026, no Auditório Interlegis.
+Site e painel do evento interno da Auditoria do Senado Federal, em 09/12/2026, no Auditório Antônio Carlos Magalhães.
 
 Endereço público: https://aud-data-ai.github.io/inoveaudit/
 

@@ -535,7 +535,7 @@ mark.ouro{background:none;color:var(--ouro);font-weight:inherit;text-decoration:
   <canvas id="tvRede" aria-hidden="true"></canvas><div class="tv-brilho" aria-hidden="true"></div>
   <div class="tv-top">
     <span class="mark"><span class="l">Inov</span><span class="e">E</span><span class="a">AUDIT</span></span>
-    <div class="info"><div class="tv-clock" id="tvClock">--:--</div><div>09/12/2026 · Auditório Interlegis</div></div>
+    <div class="info"><div class="tv-clock" id="tvClock">--:--</div><div>09/12/2026 · Auditório Antônio Carlos Magalhães</div></div>
     <span class="apoio tv-apoio"><small>Apoio</small><b>NAINOVA</b></span>
   </div>
   <div class="tv-main">
@@ -588,7 +588,7 @@ const FOTOS = { paixao:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
 const EVENTO = {
   data: '2026-12-09',
   inicio: 14 * 60,           // minutos desde 00h
-  local: 'Auditório Interlegis',
+  local: 'Auditório Antônio Carlos Magalhães',
   mediacao: 'André Brusco e Júnia Melo',
   // Roda de conversa da abertura. Nome vazio aparece como "a confirmar".
   // Pessoas da abertura. 'foto' vazia mostra o círculo com iniciais; para colocar a foto, use um data URI em 'foto'.
@@ -636,42 +636,42 @@ const SOLUCOES = [
   { id: 's01', num: '01', titulo: 'Guia Prático de Propostas de Uso de IA no Senado Federal',
     chaves: ['Guia','Uso de IA'], resumo: 'Guia',
     nomeCriativo: '', frase: '',
-    cartilha: '', // link da cartilha da solução (Google Docs, SharePoint ou outro)
+    cartilha: 'https://senadofederal.sharepoint.com/:b:/r/sites/NcleodeDados-COAUDTI/InovE%20AUDIT%202026%20Apresentaes/Forms/AllItems.aspx?id=%2Fsites%2FNcleodeDados%2DCOAUDTI%2FInovE%20AUDIT%202026%20Apresentaes%2FApresenta%C3%A7%C3%B5es%2FInovE%20AUDIT%20%C2%B7%20IA%20sem%20m%C3%ADstica%20%28provis%C3%B3ria%20com%20memes%29%2Epdf&parent=%2Fsites%2FNcleodeDados%2DCOAUDTI%2FInovE%20AUDIT%202026%20Apresentaes%2FApresenta%C3%A7%C3%B5es&p=true&share=cQrnT26DS5rvSKiHlE3FEIH9EgUDNKloGPmgQBlo63HyyUJI0w', // link da cartilha da solução (Google Docs, SharePoint ou outro)
     pessoas: [{ nome: 'Allan Del Cistia Mello', foto: FOTOS.allan }], unidade: 'GABAUDIT',
     temas: 'Engenharia de prompts · Casos práticos de uso de IA',
     objetivos: ['ia', 'revisar', 'conhecimento'], areas: ['todas'] },
   { id: 's02', num: '02', titulo: 'Automação da Trilha Portal da Transparência',
     chaves: ['Automação','Transparência'], resumo: 'Automação Transparência',
     nomeCriativo: '', frase: '',
-    cartilha: '', // link da cartilha da solução (Google Docs, SharePoint ou outro)
+    cartilha: 'https://senadofederal.sharepoint.com/:b:/r/sites/NcleodeDados-COAUDTI/InovE%20AUDIT%202026%20Apresentaes/Forms/AllItems.aspx?id=%2Fsites%2FNcleodeDados%2DCOAUDTI%2FInovE%20AUDIT%202026%20Apresentaes%2FApresenta%C3%A7%C3%B5es%2F02%20Transparencia%2Epdf&parent=%2Fsites%2FNcleodeDados%2DCOAUDTI%2FInovE%20AUDIT%202026%20Apresentaes%2FApresenta%C3%A7%C3%B5es&p=true&share=cQrcsCA214wuT5zxaqe8BYJ7EgUDp%5F6OQBW7t8m8%2DSpXzxWfQQ', // link da cartilha da solução (Google Docs, SharePoint ou outro)
     pessoas: [{ nome: 'Jayme Boarin de Magalhães Alvim', foto: FOTOS.jayme }], unidade: 'COAUDTI',
     temas: 'GPT, Gemini e ChromaDB · RAG e consultas inteligentes a dados públicos',
     objetivos: ['consultar', 'automatizar', 'ia'], areas: ['ti', 'contabil', 'contratacoes', 'dger'] },
   { id: 's03', num: '03', titulo: 'Agente Avaliador de Atos de Admissão de Pessoal no Copilot',
     chaves: ['Agente','Atos'], resumo: 'Agente de Atos',
     nomeCriativo: '', frase: '',
-    cartilha: '', // link da cartilha da solução (Google Docs, SharePoint ou outro)
+    cartilha: 'https://senadofederal.sharepoint.com/:b:/r/sites/NcleodeDados-COAUDTI/InovE%20AUDIT%202026%20Apresentaes/Forms/AllItems.aspx?id=%2Fsites%2FNcleodeDados%2DCOAUDTI%2FInovE%20AUDIT%202026%20Apresentaes%2FApresenta%C3%A7%C3%B5es%2F03%20Atos%2Epdf&parent=%2Fsites%2FNcleodeDados%2DCOAUDTI%2FInovE%20AUDIT%202026%20Apresentaes%2FApresenta%C3%A7%C3%B5es&p=true&share=cQrQ0ZZfEj5%5FQqpRjl2gFMmYEgUDhE96fbaSXGUclWvaaPl3mg', // link da cartilha da solução (Google Docs, SharePoint ou outro)
     pessoas: [{ nome: 'Vanessa Martins', foto: FOTOS.vanessa }, { nome: 'Fernanda Campello', foto: FOTOS.fernanda }], unidade: 'COAUDGEP/SEAUDAC',
     temas: 'Atualização de prompts contra o efeito platô · Check híbrido: IA e humano',
     objetivos: ['revisar', 'ia'], areas: ['segp', 'gabinete'] },
   { id: 's04', num: '04', titulo: 'Da memória ao guia: Gestão do conhecimento + IA',
     chaves: ['memória','IA'], resumo: 'Agente Memória',
     nomeCriativo: '', frase: '',
-    cartilha: '', // link da cartilha da solução (Google Docs, SharePoint ou outro)
+    cartilha: 'https://senadofederal.sharepoint.com/:b:/r/sites/NcleodeDados-COAUDTI/InovE%20AUDIT%202026%20Apresentaes/Forms/AllItems.aspx?id=%2Fsites%2FNcleodeDados%2DCOAUDTI%2FInovE%20AUDIT%202026%20Apresentaes%2FApresenta%C3%A7%C3%B5es%2F04%20Memoria%2Epdf&parent=%2Fsites%2FNcleodeDados%2DCOAUDTI%2FInovE%20AUDIT%202026%20Apresentaes%2FApresenta%C3%A7%C3%B5es&p=true&share=cQo%5FRvaBHABqRLodIV8j01zmEgUDw0FJPEm6Ghg2iiaZsXvo2Q', // link da cartilha da solução (Google Docs, SharePoint ou outro)
     pessoas: [{ nome: 'Felipe Franklin', foto: FOTOS.felipe }], unidade: 'COAUDGEP',
     temas: 'AgentCopilot e SharePoint · Organização e busca de conhecimento institucional',
     objetivos: ['conhecimento', 'ia'], areas: ['todas'] },
   { id: 's05', num: '05', titulo: 'Projeto CARIA · Contratações, Análise, Registro, Integridade e Auditoria',
     chaves: ['Contratações'], resumo: 'Automação Contratações',
     nomeCriativo: '', frase: '',
-    cartilha: '', // link da cartilha da solução (Google Docs, SharePoint ou outro)
+    cartilha: 'https://senadofederal.sharepoint.com/:b:/r/sites/NcleodeDados-COAUDTI/InovE%20AUDIT%202026%20Apresentaes/Forms/AllItems.aspx?id=%2Fsites%2FNcleodeDados%2DCOAUDTI%2FInovE%20AUDIT%202026%20Apresentaes%2FApresenta%C3%A7%C3%B5es%2F05%20CARIA%2Epdf&parent=%2Fsites%2FNcleodeDados%2DCOAUDTI%2FInovE%20AUDIT%202026%20Apresentaes%2FApresenta%C3%A7%C3%B5es&p=true&share=cQr29RNNpowaQ551zvQgssmGEgUDvtchF8X1WgvGrdUAF%5FHtmw', // link da cartilha da solução (Google Docs, SharePoint ou outro)
     pessoas: [{ nome: 'João Vitor Moreno dos Santos', foto: FOTOS.joao }], unidade: 'COAUDCON',
     temas: 'Trilhas de auditoria para o processo de contratação da Casa',
     objetivos: ['contratar', 'automatizar'], areas: ['contratacoes', 'contabil', 'consultoria', 'dger'] },
   { id: 's06', num: '06', titulo: 'PLATAFORMA ÓRION: Automações, testes e agentes em um único ecossistema', quebra: true,
     chaves: ['PLATAFORMA ÓRION'], resumo: 'Plataforma ÓRION', icone: 'orion',
     nomeCriativo: '', frase: '',
-    cartilha: '', // link da cartilha da solução (Google Docs, SharePoint ou outro)
+    cartilha: 'https://senadofederal.sharepoint.com/:b:/r/sites/NcleodeDados-COAUDTI/InovE%20AUDIT%202026%20Apresentaes/Forms/AllItems.aspx?id=%2Fsites%2FNcleodeDados%2DCOAUDTI%2FInovE%20AUDIT%202026%20Apresentaes%2FApresenta%C3%A7%C3%B5es%2F06%20ORION%2Epdf&parent=%2Fsites%2FNcleodeDados%2DCOAUDTI%2FInovE%20AUDIT%202026%20Apresentaes%2FApresenta%C3%A7%C3%B5es&p=true&share=cQrimJCqpcIMSJcnZ7Tfnn5rEgUDdqK0LzDNRyzYWXtxt7yt4g', // link da cartilha da solução (Google Docs, SharePoint ou outro)
     pessoas: [{ nome: 'Lucas Santos Vasconcellos', foto: FOTOS.lucas }], unidade: 'SEAUDAD/COAUDTI',
     temas: 'A plataforma que criamos: automações, testes e agentes reunidos em um único ecossistema, com cadastro das trilhas e controle de acesso',
     objetivos: ['automatizar', 'consultar', 'contratar'], areas: ['ti', 'contabil', 'contratacoes', 'dger'] }
