@@ -176,7 +176,7 @@ section.blk{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70
 .chip .obj-txt{display:grid;gap:3px}
 .kwtag{font-family:var(--f-display);font-weight:700;font-size:13px;letter-spacing:.02em;color:var(--ouro)}
 .chip[aria-pressed="true"] .kwtag{text-shadow:0 0 12px rgba(92,230,224,.45)}
-.perfil{border:1px solid rgba(92,230,224,.45);border-radius:var(--r);padding:16px 18px;margin-bottom:16px;background:linear-gradient(135deg,rgba(92,230,224,.12),rgba(3,24,46,.6));display:grid;gap:4px}
+.sugere{margin:0 0 14px}.sugere p{margin:0 0 8px;opacity:.85}.perfil{border:1px solid rgba(92,230,224,.45);border-radius:var(--r);padding:16px 18px;margin-bottom:16px;background:linear-gradient(135deg,rgba(92,230,224,.12),rgba(3,24,46,.6));display:grid;gap:4px}
 .perfil b{font-family:var(--f-display);font-weight:800;font-size:clamp(22px,4vw,30px);letter-spacing:-.02em;color:var(--ouro);line-height:1.1}
 .perfil p{color:#E6EBF5;font-size:15px;max-width:60ch}
 .perfil.escolha{margin:16px 0 0}
@@ -474,6 +474,7 @@ mark.ouro{background:none;color:var(--ouro);font-weight:inherit;text-decoration:
         <p>Marque as soluções que você quer ver de perto. Abra a cartilha de cada uma para ver mais, ou procure quem apresentou ao final.</p>
       </div>
       <div class="perfil" id="perfil" aria-live="polite"></div>
+      <div class="sugere" id="listaSug"></div>
       <div class="lista" id="listaItens"></div>
       <div class="toolbar">
         <button class="btn-sm" type="button" id="copiar">Copiar minha lista</button>
@@ -910,6 +911,8 @@ function renderLista() {
   { const pf = perfilDaLista(estado.lista); $('perfil').className = 'perfil' + (pf.vazio ? ' vazio' : '');
     $('perfil').innerHTML = `<span class="mono">${pf.vazio ? 'Ainda sem escolhas' : 'Seu perfil na tarde'}</span><b>${esc(pf.t)}</b><p>${esc(pf.d)}</p>`; }
   const itens = SOLUCOES.filter(s => estado.lista.includes(s.id));
+  { const rot = (estado.area || estado.objetivos.length) ? roteiro().principais.filter(s => !estado.lista.includes(s.id)) : [];
+    $('listaSug').innerHTML = rot.length ? `<p>Seu roteiro em “Eu escolho” indica ${rot.length === 1 ? 'uma solução' : rot.length + ' soluções'} que ainda ${rot.length === 1 ? 'não está' : 'não estão'} na lista.</p><button type="button" class="btn-sm" id="addRoteiro">Adicionar meu roteiro à lista</button>` : ''; }
   $('count').textContent = itens.length;
   $('navCount').textContent = itens.length ? `(${itens.length})` : '';
   $('listaItens').innerHTML = itens.length ? itens.map(s => `<div class="lista-item"><div class="pl">${fotosHTML(s, 'mini', false)}<div class="info"><b>${s.num} · ${tit(s)}</b><small>${hhmm(s.ini)} · ${esc(s.palestrante)} · ${esc(s.unidade)}</small></div></div><div class="card-actions">${linkCartilha(s, 'btn-sm link')}<button type="button" class="btn-sm" data-rem="${s.id}" aria-label="Remover ${esc(s.titulo)} da lista">Remover</button></div></div>`).join('')
@@ -937,6 +940,7 @@ document.addEventListener('click', e => {
   if (a) { estado.area = estado.area === a.dataset.area ? null : a.dataset.area; salvar(); renderPortal(); const btn = document.querySelector(`[data-area="${a.dataset.area}"]`); if (btn) btn.focus(); }
   if (o) { const id = o.dataset.obj; estado.objetivos = estado.objetivos.includes(id) ? estado.objetivos.filter(x => x !== id) : estado.objetivos.concat(id); salvar(); renderPortal(); const btn = document.querySelector(`[data-obj="${id}"]`); if (btn) btn.focus(); }
   if (add) { const id = add.dataset.add; estado.lista = estado.lista.includes(id) ? estado.lista.filter(x => x !== id) : estado.lista.concat(id); salvar(); renderPortal(); const btn = document.querySelector(`[data-add="${id}"]`); if (btn) btn.focus(); }
+  if (e.target.closest('#addRoteiro')) { const ids = roteiro().principais.map(s => s.id); estado.lista = estado.lista.concat(ids.filter(x => !estado.lista.includes(x))); salvar(); renderPortal(); avisar('Roteiro adicionado à lista.'); return; }
   if (rem) { estado.lista = estado.lista.filter(x => x !== rem.dataset.rem); salvar(); renderPortal(); $('t-lista').setAttribute('tabindex', '-1'); $('t-lista').focus(); }
 });
 $('limpar').addEventListener('click', () => { estado = { area: null, objetivos: [], lista: [] }; salvar(); renderPortal(); avisar('Escolhas apagadas.'); });
